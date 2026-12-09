@@ -50,6 +50,10 @@ spring:
     show-sql: false
 
 # Nombres de mensajería centralizados (misma estructura que ms-notify): el publicador no escribe nombres a mano.
+services:
+  # ms-catalog: se consultan y descuentan los cupos de cada prestación al crear o cancelar una cita.
+  catalog-url: ${CATALOG_URL:http://localhost:8082}
+
 vidasalud:
   jwt:
     emisores: https://login.microsoftonline.com/49cd374a-62d5-4d3d-851e-69058d58e3b5/v2.0,https://sts.windows.net/49cd374a-62d5-4d3d-851e-69058d58e3b5/

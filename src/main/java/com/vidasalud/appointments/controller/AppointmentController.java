@@ -8,6 +8,7 @@ import com.vidasalud.appointments.model.EstadoAtencion;
 import com.vidasalud.appointments.service.AgendaService;
 import com.vidasalud.appointments.service.AtencionService;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
@@ -50,13 +51,15 @@ public class AppointmentController {
     }
 
     @PostMapping
-    public Appointment create(@RequestBody @NonNull Appointment a) {
-        return atenciones.crear(a, AtencionService.RESPONSABLE_PACIENTE);
+    public Appointment create(@RequestBody @NonNull Appointment a,
+                              @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization) {
+        return atenciones.crear(a, AtencionService.RESPONSABLE_PACIENTE, authorization);
     }
 
     @PutMapping("/{id}/status")
     public Appointment changeStatus(@PathVariable("id") @NonNull Long id,
                                     @RequestParam(required = false) String pacienteId,
+                                    @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization,
                                     @RequestBody @NonNull CambioEstadoRequest cambio) {
         EstadoAtencion nuevo;
         try {
@@ -69,6 +72,6 @@ public class AppointmentController {
         String detalle = (cambio.detalle() == null || cambio.detalle().isBlank())
                 ? (nuevo == EstadoAtencion.CANCELADA ? "Cita cancelada por " + responsable + "." : "Estado actualizado por " + responsable + ".")
                 : cambio.detalle();
-        return atenciones.cambiarEstado(id, nuevo, pacienteId, responsable, detalle);
+        return atenciones.cambiarEstado(id, nuevo, pacienteId, responsable, detalle, authorization);
     }
 }

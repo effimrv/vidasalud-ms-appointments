@@ -76,14 +76,14 @@ class AppointmentControllerTest {
 
     @Test
     void cancelarUsaElResponsableEnviadoPorElBff() throws Exception {
-        when(atenciones.cambiarEstado(eq(3L), eq(EstadoAtencion.CANCELADA), eq(null), eq("Recepción · Ara"), any()))
+        when(atenciones.cambiarEstado(eq(3L), eq(EstadoAtencion.CANCELADA), eq(null), eq("Recepción · Ara"), any(), eq(null)))
                 .thenReturn(cita(3L, "oid-luis"));
 
         mvc.perform(put("/api/appointments/3/status").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"CANCELADA\",\"responsable\":\"Recepción · Ara\"}"))
                 .andExpect(status().isOk());
         verify(atenciones).cambiarEstado(eq(3L), eq(EstadoAtencion.CANCELADA), eq(null), eq("Recepción · Ara"),
-                eq("Cita cancelada por Recepción · Ara."));
+                eq("Cita cancelada por Recepción · Ara."), eq(null));
     }
 
     @Test

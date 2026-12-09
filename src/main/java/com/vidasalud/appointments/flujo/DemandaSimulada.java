@@ -109,7 +109,7 @@ public class DemandaSimulada {
             LocalDateTime fechaHora = dia.atTime(bloques.get(azar.nextInt(bloques.size())));
             if (agenda.motivoNoDisponible(servicioId, fechaHora).isEmpty()) {
                 Appointment reserva = pacienteSimulado(azar, servicioId, fechaHora);
-                Appointment creada = atenciones.crear(reserva, RESPONSABLE);
+                Appointment creada = atenciones.crear(reserva, RESPONSABLE, null);
                 log.info("Demanda simulada: {} reservó la atención {} para {}", creada.getPacienteNombre(), creada.getId(), fechaHora);
                 return;
             }
